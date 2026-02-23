@@ -90,5 +90,10 @@ galleryEl.addEventListener("click", (event) => {
   const imgEl = event.target.closest(".gallery-image");
   if (!imgEl) return;
 
-  console.log(imgEl.dataset.source);
+  const largeImageUrl = imgEl.dataset.source;
+  const altText = imgEl.alt;
+
+  const instance = basicLightbox.create(`
+    <img src="${largeImageUrl}" alt="${altText}"/>`);
+  instance.show();
 });
